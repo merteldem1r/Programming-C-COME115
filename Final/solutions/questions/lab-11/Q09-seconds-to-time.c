@@ -30,7 +30,6 @@ int main(void)
 void convertTime(int totalSeconds, int *hours, int *minutes, int *seconds)
 {
     *hours = totalSeconds / 3600;
-    totalSeconds %= 3600; // remove the full hours first
-    *minutes = totalSeconds / 60;
+    *minutes = (totalSeconds % 3600) / 60;
     *seconds = totalSeconds % 60;
 }
