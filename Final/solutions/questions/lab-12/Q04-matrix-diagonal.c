@@ -26,9 +26,9 @@ int main(void)
     printf("Enter the col count: ");
     scanf("%d", &colCount);
 
-    if ((rowCount > MAX || colCount > MAX) || (rowCount != colCount))
+    if (rowCount <= 0 || rowCount > MAX || rowCount != colCount)
     {
-        printf("Exceed max col/row count or it's not square matrix");
+        printf("Size must be between 1 and %d and the matrix must be square\n", MAX);
         return 1;
     }
 
@@ -47,7 +47,7 @@ void fillMatrix(int matrix[MAX][MAX], int rows, int cols)
         for (int j = 0; j < cols; ++j)
         {
             int num = 0;
-            printf("Enter row %d col %d: ", i, j);
+            printf("Enter row %d col %d: ", i + 1, j + 1);
             scanf("%d", &num);
             matrix[i][j] = num;
         }
@@ -69,14 +69,12 @@ void printMatrix(int matrix[MAX][MAX], int rows, int cols)
 
 void printDiagonal(int matrix[MAX][MAX], int rows, int cols)
 {
+    (void)cols; // square matrix: rows == cols
+
+    printf("Diagonal: ");
     for (int i = 0; i < rows; ++i)
     {
-        for (int j = 0; j < cols; ++j)
-        {
-            if (i == j)
-            {
-                printf("%d ", matrix[i][j]);
-            }
-        }
+        printf("%d ", matrix[i][i]);
     }
+    printf("\n");
 }

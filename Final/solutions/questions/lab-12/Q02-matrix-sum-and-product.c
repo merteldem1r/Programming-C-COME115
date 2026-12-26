@@ -37,7 +37,7 @@ void fillMatrix(int matrix[3][3])
         for (int j = 0; j < 3; ++j)
         {
             int num = 0;
-            printf("Enter row %d col %d: ", i, j);
+            printf("Enter row %d col %d: ", i + 1, j + 1);
             scanf("%d", &num);
             matrix[i][j] = num;
         }

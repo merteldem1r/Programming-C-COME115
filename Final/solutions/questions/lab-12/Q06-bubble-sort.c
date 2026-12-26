@@ -19,7 +19,7 @@ void swap(int *a, int *b);
 int main(void)
 {
     int arr[] = {3, 5, 1, 4, 7, 6, 8, 2, 9, 0};
-    int arrSize = sizeof(arr) / sizeof(arr[0]);
+    const int arrSize = sizeof(arr) / sizeof(arr[0]);
 
     printArray(arr, arrSize);
     bubbleSort(arr, arrSize);

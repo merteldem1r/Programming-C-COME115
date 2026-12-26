@@ -23,10 +23,17 @@ int main(void)
     for (int i = 0; i < SIZE; ++i)
     {
         float price = 0;
-        printf("Enter the price %d: ", i);
+        printf("Enter the price %d: ", i + 1);
         scanf("%f", &price);
         prices[i] = price;
     }
+
+    printf("\nPrices: ");
+    for (int i = 0; i < SIZE; ++i)
+    {
+        printf("%.2f ", prices[i]);
+    }
+    printf("\n");
 
     printf("Total of prices: %.2f\n", calculateTotal(prices));
     printf("3rd discount price: %.2f\n", calculateDiscount(prices[2]));

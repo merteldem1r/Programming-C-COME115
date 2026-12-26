@@ -26,9 +26,9 @@ int main(void)
     printf("Enter the col count: ");
     scanf("%d", &colCount);
 
-    if (rowCount > MAX || colCount > MAX)
+    if (rowCount <= 0 || colCount <= 0 || rowCount > MAX || colCount > MAX)
     {
-        printf("Exceed max col or row count");
+        printf("Row and col count must be between 1 and %d\n", MAX);
         return 1;
     }
 
@@ -47,7 +47,7 @@ void fillMatrix(int matrix[MAX][MAX], int rows, int cols)
         for (int j = 0; j < cols; ++j)
         {
             int num = 0;
-            printf("Enter row %d col %d: ", i, j);
+            printf("Enter row %d col %d: ", i + 1, j + 1);
             scanf("%d", &num);
             matrix[i][j] = num;
         }
@@ -77,6 +77,6 @@ void printRowSums(int matrix[MAX][MAX], int rows, int cols)
         {
             rowSum += matrix[i][j];
         }
-        printf("Row %d, sum is: %d\n", i, rowSum);
+        printf("Row %d, sum is: %d\n", i + 1, rowSum);
     }
 }

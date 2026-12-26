@@ -10,8 +10,6 @@
 
 #include <stdio.h>
 
-#define SIZE 6
-
 void processArray(int *arr, int size);
 void printArray(int arr[], int size);
 
