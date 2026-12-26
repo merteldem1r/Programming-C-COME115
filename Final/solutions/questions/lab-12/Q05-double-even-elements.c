@@ -17,11 +17,25 @@ void printArray(int arr[], int size);
 
 int main(void)
 {
+    int arr[] = {1, 2, 3, 4, 5, 6};
+    int arrSize = sizeof(arr) / sizeof(arr[0]);
+
+    printArray(arr, arrSize);
+    processArray(arr, arrSize);
+    printArray(arr, arrSize);
+
     return 0;
 }
 
 void processArray(int *arr, int size)
 {
+    for (int i = 0; i < size; ++i)
+    {
+        if (*(arr + i) % 2 == 0)
+        {
+            *(arr + i) *= 2;
+        }
+    }
 }
 
 void printArray(int arr[], int size)

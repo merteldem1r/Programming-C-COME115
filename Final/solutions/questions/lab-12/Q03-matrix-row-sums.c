@@ -18,17 +18,65 @@ void printRowSums(int matrix[MAX][MAX], int rows, int cols);
 
 int main(void)
 {
+    int rowCount = 0, colCount = 0;
+
+    printf("Enter the row count: ");
+    scanf("%d", &rowCount);
+
+    printf("Enter the col count: ");
+    scanf("%d", &colCount);
+
+    if (rowCount > MAX || colCount > MAX)
+    {
+        printf("Exceed max col or row count");
+        return 1;
+    }
+
+    int matrix[MAX][MAX];
+    fillMatrix(matrix, rowCount, colCount);
+    printMatrix(matrix, rowCount, colCount);
+    printRowSums(matrix, rowCount, colCount);
+
     return 0;
 }
 
 void fillMatrix(int matrix[MAX][MAX], int rows, int cols)
 {
+    for (int i = 0; i < rows; ++i)
+    {
+        for (int j = 0; j < cols; ++j)
+        {
+            int num = 0;
+            printf("Enter row %d col %d: ", i, j);
+            scanf("%d", &num);
+            matrix[i][j] = num;
+        }
+    }
 }
 
 void printMatrix(int matrix[MAX][MAX], int rows, int cols)
 {
+    for (int i = 0; i < rows; ++i)
+    {
+        printf("[ ");
+        for (int j = 0; j < cols; ++j)
+        {
+            printf("%d ", matrix[i][j]);
+        }
+        printf("]\n");
+    }
 }
 
 void printRowSums(int matrix[MAX][MAX], int rows, int cols)
 {
+    int rowSum = 0;
+    for (int i = 0; i < rows; ++i)
+    {
+        rowSum = 0;
+        for (int j = 0; j < cols; ++j)
+        {
+            rowSum += matrix[i][j];
+        }
+        printf("Row %d, sum is: %d\n", i, rowSum);
+    }
 }

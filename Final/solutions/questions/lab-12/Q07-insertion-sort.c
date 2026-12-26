@@ -12,18 +12,36 @@
 
 #include <stdio.h>
 
-#define SIZE 5
-
 void insertionSort(int arr[], int size);
 void printArray(int arr[], int size);
 
 int main(void)
 {
+    int arr[] = {3, 5, 1, 4, 7, 6, 8, 2, 9, 0};
+    int arrSize = sizeof(arr) / sizeof(arr[0]);
+
+    printArray(arr, arrSize);
+    insertionSort(arr, arrSize);
+    printArray(arr, arrSize);
+
     return 0;
 }
 
-void insertionSort(int arr[], int size)
+void insertionSort(int arr[], int arrSize)
 {
+    for (int i = 1; i < arrSize; ++i)
+    {
+        const int key = arr[i];
+        int j = i - 1;
+
+        while (j >= 0 && arr[j] > key)
+        {
+            arr[j + 1] = arr[j];
+            --j;
+        }
+
+        arr[j + 1] = key;
+    }
 }
 
 void printArray(int arr[], int size)

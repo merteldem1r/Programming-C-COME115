@@ -20,21 +20,65 @@ int matrixProduct(int matrix[3][3]);
 
 int main(void)
 {
+    int matrix[3][3];
+    fillMatrix(matrix);
+    printMatrix(matrix);
+
+    printf("Matrix sum: %d\n", matrixSum(matrix));
+    printf("Matrix product: %d\n", matrixProduct(matrix));
+
     return 0;
 }
 
 void fillMatrix(int matrix[3][3])
 {
+    for (int i = 0; i < 3; ++i)
+    {
+        for (int j = 0; j < 3; ++j)
+        {
+            int num = 0;
+            printf("Enter row %d col %d: ", i, j);
+            scanf("%d", &num);
+            matrix[i][j] = num;
+        }
+    }
 }
 
 void printMatrix(int matrix[3][3])
 {
+    for (int i = 0; i < 3; ++i)
+    {
+        printf("[ ");
+        for (int j = 0; j < 3; ++j)
+        {
+            printf("%d ", matrix[i][j]);
+        }
+        printf("]\n");
+    }
 }
 
 int matrixSum(int matrix[3][3])
 {
+    int sum = 0;
+    for (int i = 0; i < 3; ++i)
+    {
+        for (int j = 0; j < 3; ++j)
+        {
+            sum += matrix[i][j];
+        }
+    }
+    return sum;
 }
 
 int matrixProduct(int matrix[3][3])
 {
+    int prod = 1;
+    for (int i = 0; i < 3; ++i)
+    {
+        for (int j = 0; j < 3; ++j)
+        {
+            prod *= matrix[i][j];
+        }
+    }
+    return prod;
 }

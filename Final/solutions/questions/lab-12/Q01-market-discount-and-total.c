@@ -18,13 +18,34 @@ float calculateTotal(float prices[]);
 
 int main(void)
 {
+    float prices[SIZE];
+
+    for (int i = 0; i < SIZE; ++i)
+    {
+        float price = 0;
+        printf("Enter the price %d: ", i);
+        scanf("%f", &price);
+        prices[i] = price;
+    }
+
+    printf("Total of prices: %.2f\n", calculateTotal(prices));
+    printf("3rd discount price: %.2f\n", calculateDiscount(prices[2]));
+
     return 0;
 }
 
 float calculateDiscount(float price)
 {
+    return price * 0.9;
 }
 
 float calculateTotal(float prices[])
 {
+    float total = 0;
+    for (int i = 0; i < SIZE; ++i)
+    {
+        total += prices[i];
+    }
+
+    return total;
 }
