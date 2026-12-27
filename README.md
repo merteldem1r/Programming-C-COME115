@@ -16,8 +16,8 @@ It collects the lab materials, the flowchart and algorithm solutions, and the C 
 │   ├── solutions/            # Flowchart solutions + questions/lab-5 … lab-7
 │   └── extra/                # Midterm practice set
 └── Final/
-    ├── materials/            # Lab PDFs (Weeks 9–14)
-    └── solutions/questions/  # lab-9 … lab-14
+    ├── materials/            # Lab PDFs (Weeks 9–15)
+    └── solutions/questions/  # lab-9 … lab-15
 ```
 
 Each C file starts with a comment block describing the question (topic, task, test cases from the PDF), followed by my solution.
@@ -83,6 +83,8 @@ Compiled executables are ignored by `.gitignore`.
 | [lab-12.pdf](Final/materials/lab-12.pdf)   | Week 12 – Multi-dimensional arrays (matrices), passing matrices and their elements to functions                |
 | [lab-13.pdf](Final/materials/lab-13.pdf)   | Week 13 – Strings: input/output, character functions                                                           |
 | [lab-14.pdf](Final/materials/lab-14.pdf)   | Week 14 – `argc` / `argv`, dynamic memory, string practice questions                                           |
+| [lab-15.1.pdf](Final/materials/lab-15.1.pdf) | Week 15 – structs, nested structs, struct arrays, `typedef`, unions |
+| [lab-15.2.pdf](Final/materials/lab-15.2.pdf) | Week 15 (extra) – text files: `fopen` / `fclose`, `fprintf` / `fscanf`, `fgets` / `fputs`, error checking |
 
 ### Solutions
 
@@ -96,3 +98,4 @@ Compiled executables are ignored by `.gitignore`.
 | [Lab&nbsp;12](Final/solutions/questions/lab-12) | 5&nbsp;+&nbsp;3&nbsp;extra | Solved       | 2D arrays (matrices) as function parameters, sending one element vs the whole array, matrix sum/product, row sums, diagonal, bubble/insertion/selection sort |
 | [Lab&nbsp;13](Final/solutions/questions/lab-13) | 5&nbsp;+&nbsp;6&nbsp;study | Solved       | Strings as `char` arrays and `'\0'`, `fgets` + `strcspn`, manual length/compare/uppercase, `strstr`, `strlen`/`strncpy`/`strcmp`, `<ctype.h>` character functions |
 | [Lab&nbsp;14](Final/solutions/questions/lab-14) | 5&nbsp;+&nbsp;7&nbsp;extra | Solved       | `argc` / `argv` with `atoi`, dynamic memory (`malloc`, `calloc`, `realloc`, `free`), removing elements in place, `strcpy` / `strcat`, password validation, case-insensitive palindrome |
+| [Lab&nbsp;15](Final/solutions/questions/lab-15) | 3&nbsp;+&nbsp;8&nbsp;extra | Not started  | Structs, struct arrays, unions (15.1); text files with structs: write, search, delete (15.2) |
