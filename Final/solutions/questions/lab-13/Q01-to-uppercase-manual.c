@@ -16,9 +16,26 @@ void convertToUpper(char word[]);
 
 int main(void)
 {
+    char word[30];
+    printf("Enter a word: ");
+    scanf("%29s", word);
+
+    printf("Before %s\n", word);
+    convertToUpper(word);
+    printf("After %s\n", word);
+
     return 0;
 }
 
 void convertToUpper(char word[])
 {
+    int i = 0;
+    while (word[i] != '\0')
+    {
+        if (word[i] >= 'a' && word[i] <= 'z')
+        {
+            word[i] += 'A' - 'a';
+        }
+        ++i;
+    }
 }

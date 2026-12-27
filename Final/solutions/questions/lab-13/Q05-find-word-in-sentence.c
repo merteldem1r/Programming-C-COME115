@@ -21,9 +21,37 @@ int findWordPosition(char sentence[], char word[]);
 
 int main(void)
 {
+    char buffer[100];
+    char word[30];
+
+    printf("Enter a sentence: ");
+    fgets(buffer, sizeof(buffer), stdin);
+    buffer[strcspn(buffer, "\n")] = '\0';
+
+    printf("Enter a word: ");
+    fgets(word, sizeof(word), stdin);
+    word[strcspn(word, "\n")] = '\0';
+
+    const int position = findWordPosition(buffer, word);
+    if (position == -1)
+    {
+        printf("\"%s\" was not found in the sentence\n", word);
+    }
+    else
+    {
+        printf("\"%s\" starts at character %d\n", word, position);
+    }
+
     return 0;
 }
 
 int findWordPosition(char sentence[], char word[])
 {
+    char *p = strstr(sentence, word);
+    if (p == NULL)
+    {
+        return -1;
+    }
+
+    return p - sentence + 1; // 1-based position
 }

@@ -9,13 +9,26 @@
 
 #include <stdio.h>
 
-void printRepeating(char name[]);
+void printRepeating(const char name[]);
 
 int main(void)
 {
+    char name[30];
+    printf("Enter a name: ");
+    scanf("%29s", name);
+
+    printf("Repeated name: ");
+    printRepeating(name);
+
     return 0;
 }
 
-void printRepeating(char name[])
+void printRepeating(const char name[])
 {
+    for (int i = 0; name[i] != '\0'; ++i) {
+        for (int j = 0; j <= i; ++j) {
+            printf("%c", name[j]);
+        }
+    }
+    printf("\n");
 }

@@ -18,9 +18,28 @@ void removeSpaces(char str[]);
 
 int main(void)
 {
+    char buffer[100];
+
+    printf("Enter a sentence: ");
+    fgets(buffer, sizeof(buffer), stdin);
+    buffer[strcspn(buffer, "\n")] = '\0';
+
+    removeSpaces(buffer);
+    printf("New buffer: %s\n", buffer);
+
     return 0;
 }
 
 void removeSpaces(char str[])
 {
+    int i = 0, j = 0;
+    while (str[i] != '\0')
+    {
+        if (str[i] == ' ')
+            ++j;
+        else
+            ++i; ++j;
+
+        str[i] = str[j];
+    }
 }
