@@ -14,5 +14,40 @@
 
 int main(void)
 {
+    int n = 0;
+
+    int *count = (int *)calloc(10, sizeof(int)); // count[d] = how many times d was entered
+    if (count == NULL)
+    {
+        printf("Memory allocation failed\n");
+        return 1;
+    }
+
+    printf("How many numbers will you enter: ");
+    scanf("%d", &n);
+
+    printf("Enter the numbers (0-9): ");
+    for (int i = 0; i < n; ++i)
+    {
+        int digit;
+        scanf("%d", &digit);
+
+        if (digit < 0 || digit > 9)
+        {
+            printf("%d is not between 0 and 9, skipped\n", digit);
+            continue;
+        }
+        ++count[digit];
+    }
+
+    for (int d = 0; d < 10; ++d)
+    {
+        if (count[d] > 0)
+        {
+            printf("%d was entered %d time(s)\n", d, count[d]);
+        }
+    }
+
+    free(count);
     return 0;
 }

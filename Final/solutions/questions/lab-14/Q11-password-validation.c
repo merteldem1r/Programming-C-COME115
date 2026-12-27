@@ -17,9 +17,52 @@ int isValidPassword(const char password[]);
 
 int main(void)
 {
+    char password[100];
+
+    printf("Password: ");
+    fgets(password, sizeof(password), stdin);
+    password[strcspn(password, "\n")] = '\0';
+
+    if (isValidPassword(password))
+    {
+        printf("Password is valid\n");
+    }
+    else
+    {
+        printf("Password is not valid\n");
+    }
+
     return 0;
 }
 
 int isValidPassword(const char password[])
 {
+    int hasUpper = 0, hasLower = 0, hasDigit = 0, hasSpecial = 0;
+
+    if (strlen(password) < 8)
+    {
+        return 0;
+    }
+
+    for (int i = 0; password[i] != '\0'; ++i)
+    {
+        if (isupper(password[i]))
+        {
+            hasUpper = 1;
+        }
+        else if (islower(password[i]))
+        {
+            hasLower = 1;
+        }
+        else if (isdigit(password[i]))
+        {
+            hasDigit = 1;
+        }
+        else if (!isspace(password[i]))
+        {
+            hasSpecial = 1; // not a letter, digit or space
+        }
+    }
+
+    return hasUpper && hasLower && hasDigit && hasSpecial;
 }

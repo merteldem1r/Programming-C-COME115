@@ -18,5 +18,17 @@
 
 int main(int argc, char *argv[])
 {
+    if (argc != 3)
+    {
+        printf("Usage: %s num1 num2\n", argv[0]);
+        printf("Argument count: %d (expected 3)\n", argc);
+        return 1;
+    }
+
+    const int a = atoi(argv[1]);
+    const int b = atoi(argv[2]);
+
+    printf("Difference of squares: %d\n", ((a * a) - (b * b)));
+
     return 0;
 }

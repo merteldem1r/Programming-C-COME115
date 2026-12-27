@@ -17,5 +17,22 @@
 
 int main(void)
 {
+    char firstName[30];
+    char lastName[30];
+    char fullName[61]; // 29 + 1 space + 29 + '\0'
+
+    printf("Enter your first name: ");
+    scanf("%29s", firstName);
+    printf("Enter your last name: ");
+    scanf("%29s", lastName);
+
+    printf("First name length: %zu\n", strlen(firstName));
+
+    strcpy(fullName, firstName); // start with a valid string
+    strcat(fullName, " ");
+    strcat(fullName, lastName);
+
+    printf("Full name: %s\n", fullName);
+
     return 0;
 }

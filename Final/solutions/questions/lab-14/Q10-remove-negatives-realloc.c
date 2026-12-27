@@ -16,13 +16,81 @@ void printArray(const int arr[], int n);
 
 int main(void)
 {
+    int n = 0;
+    printf("Enter the array size: ");
+    scanf("%d", &n);
+
+    if (n <= 0)
+    {
+        printf("Size must be positive\n");
+        return 1;
+    }
+
+    int *nums = (int *)malloc(n * sizeof(int));
+    if (nums == NULL)
+    {
+        printf("Memory allocation failed\n");
+        return 1;
+    }
+
+    for (int i = 0; i < n; ++i)
+    {
+        printf("Enter number %d: ", i + 1);
+        scanf("%d", &nums[i]);
+    }
+
+    printf("Initial array: ");
+    printArray(nums, n);
+
+    const int newSize = removeNegatives(nums, n);
+
+    printf("Old array size: %d\n", n);
+    printf("New array size: %d\n", newSize);
+
+    if (newSize == 0)
+    {
+        // realloc(nums, 0) is system-dependent, so handle it separately
+        printf("No non-negative numbers left\n");
+        free(nums);
+        return 0;
+    }
+
+    int *temp = (int *)realloc(nums, newSize * sizeof(int));
+    if (temp == NULL)
+    {
+        printf("Reallocation failed\n");
+        free(nums);
+        return 1;
+    }
+    nums = temp; // temp and nums are the same block now: free only once
+
+    printf("New array: ");
+    printArray(nums, newSize);
+
+    free(nums);
     return 0;
 }
 
+// moves the non-negative numbers to the front (keeping their order)
+// and returns how many were kept
 int removeNegatives(int arr[], int n)
 {
+    int j = 0;
+    for (int i = 0; i < n; ++i)
+    {
+        if (arr[i] >= 0)
+        {
+            arr[j++] = arr[i];
+        }
+    }
+    return j;
 }
 
-void printArray(const int arr[], int n)
+void printArray(const int arr[], int size)
 {
+    for (int i = 0; i < size; ++i)
+    {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
 }
