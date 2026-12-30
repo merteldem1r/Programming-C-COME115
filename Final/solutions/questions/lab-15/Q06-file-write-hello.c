@@ -18,5 +18,17 @@
 
 int main(void)
 {
+    FILE *fp = fopen("hello.txt", "w");
+    if (fp == NULL)
+    {
+        printf("Could not open the file\n");
+        return 1;
+    }
+
+    fprintf(fp, "Hello 2027\n");
+    fclose(fp);
+
+    printf("\"Hello 2027\" was written to hello.txt\n");
+
     return 0;
 }

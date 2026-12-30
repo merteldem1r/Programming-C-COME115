@@ -14,7 +14,27 @@
 #include <stdio.h>
 #include <string.h>
 
+struct Person
+{
+    char name[30];
+    int cityCode;
+    int age;
+};
+
 int main(void)
 {
+    struct Person person1;
+
+    printf("Name: ");
+    scanf("%29s", person1.name);
+    printf("City code: ");
+    scanf("%d", &person1.cityCode);
+    printf("Age: ");
+    scanf("%d", &person1.age);
+
+    printf("\nName: %s\n", person1.name);
+    printf("City code: %d\n", person1.cityCode);
+    printf("Age: %d\n", person1.age);
+
     return 0;
 }

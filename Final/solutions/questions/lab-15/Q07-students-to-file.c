@@ -15,7 +15,38 @@
 
 #define STUDENT_COUNT 3
 
+struct Student
+{
+    char name[30];
+    int number;
+    float midterm;
+};
+
 int main(void)
 {
+    struct Student students[STUDENT_COUNT];
+
+    for (int i = 0; i < STUDENT_COUNT; ++i)
+    {
+        printf("Student %d (name number midterm): ", i + 1);
+        scanf("%29s %d %f", students[i].name, &students[i].number, &students[i].midterm);
+    }
+
+    FILE *fp = fopen("students.txt", "w");
+    if (fp == NULL)
+    {
+        printf("Could not open students.txt\n");
+        return 1;
+    }
+
+    // format: number name midterm (one student per line)
+    for (int i = 0; i < STUDENT_COUNT; ++i)
+    {
+        fprintf(fp, "%d %s %.2f\n", students[i].number, students[i].name, students[i].midterm);
+    }
+
+    fclose(fp);
+    printf("%d students saved to students.txt\n", STUDENT_COUNT);
+
     return 0;
 }

@@ -69,25 +69,82 @@ int main(void)
     {"Sibel", "Bozkurt", 49, 58000.0, "IT"},
     };
 
+    printf("a) Employees older than 55: %d\n", countOlderThan(employees, EMPLOYEE_COUNT, 55));
+    printf("b) Average salary: %.2f\n", averageSalary(employees, EMPLOYEE_COUNT));
+    printf("c) ");
+    printLargestDepartment(employees, EMPLOYEE_COUNT);
+    printf("d) Highest paid employee:\n");
+    printEmployee(employees[highestPaidIndex(employees, EMPLOYEE_COUNT)]);
+
     return 0;
 }
 
 int countOlderThan(const struct Employee employees[], int n, int age)
 {
+    int count = 0;
+    for (int i = 0; i < n; ++i)
+    {
+        if (employees[i].age > age)
+        {
+            ++count;
+        }
+    }
+    return count;
 }
 
 double averageSalary(const struct Employee employees[], int n)
 {
+    double sum = 0;
+    for (int i = 0; i < n; ++i)
+    {
+        sum += employees[i].salary;
+    }
+    return sum / n;
 }
 
+// for every employee, count how many share their department; keep the largest
 void printLargestDepartment(const struct Employee employees[], int n)
 {
+    int bestIndex = 0, bestCount = 0;
+
+    for (int i = 0; i < n; ++i)
+    {
+        int count = 0;
+        for (int j = 0; j < n; ++j)
+        {
+            if (strcmp(employees[i].department, employees[j].department) == 0)
+            {
+                ++count;
+            }
+        }
+
+        if (count > bestCount)
+        {
+            bestCount = count;
+            bestIndex = i;
+        }
+    }
+
+    printf("Largest department: %s (%d employees)\n", employees[bestIndex].department, bestCount);
 }
 
 void printEmployee(struct Employee e)
 {
+    printf("   Name: %s %s\n", e.name, e.surname);
+    printf("   Age: %d\n", e.age);
+    printf("   Salary: %.2f\n", e.salary);
+    printf("   Department: %s\n", e.department);
 }
 
 int highestPaidIndex(const struct Employee employees[], int n)
 {
+    int maxIndex = 0;
+    for (int i = 1; i < n; ++i)
+    {
+        if (employees[i].salary > employees[maxIndex].salary)
+        {
+            maxIndex = i;
+        }
+    }
+    return maxIndex;
 }
