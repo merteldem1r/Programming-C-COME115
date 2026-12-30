@@ -12,10 +12,12 @@ It collects the lab materials, the flowchart and algorithm solutions, and the C 
 ```
 .
 ├── Midterm/
+│   ├── Midterm.md            # Midterm study guide
 │   ├── materials/            # Lab PDFs (Weeks 3–7)
 │   ├── solutions/            # Flowchart solutions + questions/lab-5 … lab-7
 │   └── extra/                # Midterm practice set
 └── Final/
+    ├── Final.md              # Final study guide
     ├── materials/            # Lab PDFs (Weeks 9–15)
     └── solutions/questions/  # lab-9 … lab-15
 ```
@@ -23,6 +25,15 @@ It collects the lab materials, the flowchart and algorithm solutions, and the C 
 Each C file starts with a comment block describing the question (topic, task, test cases from the PDF), followed by my solution.
 For the Final, each file starts as a starter skeleton (header comment, prototypes, empty functions) that I then solve.
 Files are named `QNN-short-description.c` so they sort in question order.
+
+## Study Guides
+
+| Guide | Covers |
+| --- | --- |
+| [Midterm.md](Midterm/Midterm.md) | Labs 3–7: flowcharts, data types and I/O, operators, `if` / `switch`, loops, functions, classic problems, exam checklist |
+| [Final.md](Final/Final.md) | Labs 9–15: recursion, pointers, arrays, matrices, sorting, strings, `<ctype.h>`, `argc` / `argv`, dynamic memory, structs and unions, text files, patterns, common bugs, exam checklist |
+
+Both guides summarize the rules, traps and tips from the labs, with short examples.
 
 ## Compiling and Running
 
@@ -35,7 +46,12 @@ On macOS `gcc` is Apple Clang.
 Programs that use `<math.h>` (e.g. Lab 9 Q1) need `-lm` at the end on Linux; on macOS it is not needed.
 Compiled executables are ignored by `.gitignore`.
 
+Lab 14 Q1 reads command-line arguments, so run it from the terminal (`./q01 5 3`); the VS Code Run button passes none.
+The Lab 15 file programs (Q6–Q11) create `.txt` files in the folder they are run from: run Q7 before Q8/Q9, and Q10 before Q11.
+
 ## Midterm
+
+Study guide: [Midterm.md](Midterm/Midterm.md)
 
 ### Materials
 
@@ -71,7 +87,7 @@ Compiled executables are ignored by `.gitignore`.
 
 ## Final
 
-[Final.md](Final/Final.md)
+Study guide: [Final.md](Final/Final.md)
 
 ### Materials
 
@@ -99,3 +115,7 @@ Compiled executables are ignored by `.gitignore`.
 | [Lab&nbsp;13](Final/solutions/questions/lab-13) | 5&nbsp;+&nbsp;6&nbsp;study | Solved       | Strings as `char` arrays and `'\0'`, `fgets` + `strcspn`, manual length/compare/uppercase, `strstr`, `strlen`/`strncpy`/`strcmp`, `<ctype.h>` character functions |
 | [Lab&nbsp;14](Final/solutions/questions/lab-14) | 5&nbsp;+&nbsp;7&nbsp;extra | Solved       | `argc` / `argv` with `atoi`, dynamic memory (`malloc`, `calloc`, `realloc`, `free`), removing elements in place, `strcpy` / `strcat`, password validation, case-insensitive palindrome |
 | [Lab&nbsp;15](Final/solutions/questions/lab-15) | 3&nbsp;+&nbsp;8&nbsp;extra | Solved       | Structs, struct arrays, unions and tagged unions (15.1); text files with structs: write, search, delete, append, read with `%[^;]` (15.2) |
+
+## Status
+
+All Midterm (labs 3–7) and Final (labs 9–15) questions are solved, and both study guides are complete.
